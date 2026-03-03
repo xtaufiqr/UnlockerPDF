@@ -1,10 +1,10 @@
-# 🔓 Unlock PDF Web App
+# Unlock PDF Web App
 
 A simple web application to remove password protection from PDF files using Flask and PyPDF.
 
 ---
 
-## 🚀 Features
+## Features
 
 - Upload encrypted PDF file
 - Remove password protection
@@ -15,7 +15,7 @@ A simple web application to remove password protection from PDF files using Flas
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - Python 3
 - Flask
@@ -25,9 +25,9 @@ A simple web application to remove password protection from PDF files using Flas
 
 ---
 
-## 📦 Installation
+## Installation
 
-### 1️⃣ Clone Repository
+### Clone Repository
 
 ```bash
 git clone https://github.com/xtaufiqr/UnlockerPDF.git
