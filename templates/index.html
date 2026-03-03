@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock PDF - Hapus Password PDF</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script>
+        function showLoading() {
+            document.getElementById("loading").style.display = "block";
+            document.getElementById("success-message").style.display = "none";
+            document.getElementById("error-message").style.display = "none";
+        }
+
+        function handleResponse(status) {
+            document.getElementById("loading").style.display = "none";
+
+            if (status === "success") {
+                document.getElementById("success-message").style.display = "block";
+            } else if (status === "error") {
+                document.getElementById("error-message").style.display = "block";
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f7f9;
+        }
+
+        .container {
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        .btn-primary {
+            width: 100%;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .alert {
+            display: none;
+        }
+
+        #loading,
+        #success-message,
+        #error-message {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-5">
+        <h3 class="text-center">🔓 Unlock PDF</h3>
+        <p class="text-center text-muted">Hapus password dari file PDF dengan mudah</p>
+
+        <!-- <form action="/" method="POST" enctype="multipart/form-data" onsubmit="showLoading()"> -->
+        <form id="pdfForm" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Unggah File PDF</label>
+                <input type="file" class="form-control" name="pdf_file" accept="application/pdf" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Masukkan Password PDF</label>
+                <input type="password" class="form-control" name="password" placeholder="Masukkan password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">🔓 Unlock PDF</button>
+        </form>
+
+        <div id="loading" class="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Processing...</span>
+            </div>
+            <p class="text-muted">Memproses file, harap tunggu...</p>
+        </div>
+
+        <div id="success-message" class="alert alert-success mt-3">
+            ✅ File berhasil dibuka! File akan segera diunduh.
+        </div>
+
+        <div id="error-message" class="alert alert-danger mt-3">
+            ❌ Gagal membuka file! Pastikan password benar atau coba file lain.
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const form = document.getElementById("pdfForm");
+        const loading = document.getElementById("loading");
+        const successMessage = document.getElementById("success-message");
+        const errorMessage = document.getElementById("error-message");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            loading.style.display = "block";
+            successMessage.style.display = "none";
+            errorMessage.style.display = "none";
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch("/", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Gagal membuka file");
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+
+                const contentDisposition = response.headers.get("Content-Disposition");
+                let filename = "unlocked.pdf";
+
+                if (contentDisposition) {
+                    const match = contentDisposition.match(/filename="?(.+)"?/);
+                    if (match && match[1]) {
+                        filename = match[1];
+                    }
+                }
+
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                loading.style.display = "none";
+                successMessage.style.display = "block";
+
+            } catch (error) {
+                loading.style.display = "none";
+                errorMessage.style.display = "block";
+            }
+        });
+    </script>
+</body>
+
+</html>
